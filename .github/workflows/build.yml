@@ -1,0 +1,44 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain
+        run: swift --version
+
+      - name: Build Tally.app
+        env:
+          VERSION: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || '' }}
+        run: ./scripts/build-app.sh
+
+      - name: Render screenshot
+        continue-on-error: true
+        timeout-minutes: 3
+        run: ./build/Tally.app/Contents/MacOS/Tally --snapshot build/screenshot.png
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Tally
+          path: |
+            build/Tally.zip
+            build/screenshot.png
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: build/Tally.zip
+          generate_release_notes: true
