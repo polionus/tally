@@ -15,19 +15,24 @@ APP="$BUILD_DIR/$APP_NAME.app"
 VERSION="${VERSION:-$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' App/Info.plist)}"
 VERSION="${VERSION#v}"
 
-ARCH_FLAGS=(--arch arm64 --arch x86_64)
+# One build per architecture, merged with lipo. (`swift build --arch a --arch b`
+# needs full Xcode; this also works with just the command line tools.)
+ARCHS=(arm64 x86_64)
 if [[ "${UNIVERSAL:-1}" == "0" ]]; then
-  ARCH_FLAGS=()
+  ARCHS=("$(uname -m)")
 fi
 
-echo "→ Building $APP_NAME $VERSION"
-swift build -c release ${ARCH_FLAGS[@]+"${ARCH_FLAGS[@]}"}
-BIN_DIR="$(swift build -c release ${ARCH_FLAGS[@]+"${ARCH_FLAGS[@]}"} --show-bin-path)"
+echo "→ Building $APP_NAME $VERSION (${ARCHS[*]})"
+BINARIES=()
+for arch in "${ARCHS[@]}"; do
+  swift build -c release --triple "$arch-apple-macosx14.0"
+  BINARIES+=("$(swift build -c release --triple "$arch-apple-macosx14.0" --show-bin-path)/$APP_NAME")
+done
 
 echo "→ Assembling $APP"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-cp "$BIN_DIR/$APP_NAME" "$APP/Contents/MacOS/$APP_NAME"
+lipo -create "${BINARIES[@]}" -output "$APP/Contents/MacOS/$APP_NAME"
 cp App/Info.plist "$APP/Contents/Info.plist"
 cp App/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $VERSION" "$APP/Contents/Info.plist"
