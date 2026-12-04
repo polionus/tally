@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/thearminashrafi/tally/releases/latest"><b>Download</b></a> ·
+  <a href="https://github.com/polionus/tally/releases/latest"><b>Download</b></a> ·
   <a href="#keyboard-shortcuts">Shortcuts</a> ·
   <a href="#build-from-source">Build from source</a>
 </p>
@@ -32,7 +32,7 @@
 
 ## Install
 
-1. Download **Tally.zip** from the [latest release](https://github.com/thearminashrafi/tally/releases/latest) and unzip it.
+1. Download **Tally.zip** from the [latest release](https://github.com/polionus/tally/releases/latest) and unzip it.
 2. Drag **Tally.app** into your **Applications** folder.
 3. The first time, **right-click Tally → Open → Open**. Tally is open source and not notarized by Apple, so macOS asks once.
    If macOS still blocks it, run:
@@ -71,7 +71,7 @@ Requires macOS 14 Sonoma or later. Runs natively on Apple silicon and Intel.
 You need the Xcode command line tools (`xcode-select --install`) or Xcode 15+.
 
 ```sh
-git clone https://github.com/thearminashrafi/tally.git
+git clone https://github.com/polionus/tally.git
 cd tally
 make install      # builds Tally.app and copies it to /Applications
 ```
