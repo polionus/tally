@@ -11,7 +11,7 @@
 	<key>CFBundleIconFile</key>
 	<string>AppIcon</string>
 	<key>CFBundleIdentifier</key>
-	<string>io.github.thearminashrafi.tally</string>
+	<string>io.github.polionus.tally</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
@@ -29,7 +29,7 @@
 	<key>NSHighResolutionCapable</key>
 	<true/>
 	<key>NSHumanReadableCopyright</key>
-	<string>MIT License. github.com/thearminashrafi/tally</string>
+	<string>MIT License. github.com/polionus/tally</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 </dict>

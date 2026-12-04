@@ -60,7 +60,7 @@ struct SettingsView: View {
 
             Section {
                 LabeledContent("Version", value: version)
-                Link("Source code on GitHub", destination: URL(string: "https://github.com/thearminashrafi/tally")!)
+                Link("Source code on GitHub", destination: URL(string: "https://github.com/polionus/tally")!)
             }
         }
         .formStyle(.grouped)
